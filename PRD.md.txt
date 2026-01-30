@@ -1,0 +1,186 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+## Project Name
+
+**Music-Portfolio-Site** (Neutral project folder name)
+
+**Site / Brand Name:** Jason Victor Music
+**Course Brand (Internal):** Jason Victor Music Academy
+**Domain Suggestion:** jasonvictormusic.com
+
+---
+
+## 1) Goals & Success Criteria
+
+### Goals
+
+* Build a professional, artist-focused website for Jason Victor
+* Showcase musician profile, reels, performances, and tutoring identity
+* Prepare architecture to scale to paid courses and student dashboard with minimal code changes
+* Ensure responsive design for mobile, tablet, and desktop
+* Establish a **professional and artistic design tone**: modern, clean, minimalistic, visually engaging, with a focus on music artistry
+
+### Success Metrics
+
+* Phase-1: Portfolio launch, mobile-first UX, high performance (>90 Lighthouse score)
+* Phase-2: Course enrollments, authenticated student access, progress tracking
+
+---
+
+## 2) Target Audience
+
+**Primary Users:**
+
+* Beginner to intermediate keyboard learners
+* Fans and followers from social media platforms (Instagram, YouTube)
+
+**Secondary Users:**
+
+* Students seeking private lessons or workshops
+* Event organizers, collaborators
+
+---
+
+## 3) Scope
+
+### Phase-1 (MVP — Free Hosting)
+
+* Artist-focused landing page
+* About / Tutor page
+* Course teaser page (waitlist / interest CTA)
+* IG Reels / lesson highlights (embedded gallery)
+* Contact / lesson enquiry form
+* Content stored as Markdown / JSON
+* Lightweight API for contact / waitlist via Next.js API Routes
+* Hosting: Vercel Free Tier
+* **Design Tone:** Professional, modern, artist-centric, minimalistic, visually elegant, highlighting Jason Victor’s identity and music artistry
+
+### Phase-2 (Production — Paid Courses)
+
+* Authenticated student access
+* Paid course enrollment
+* Protected lesson pages
+* Payments and webhooks (Stripe primary, Razorpay optional)
+* Video hosting: Vimeo / Unlisted YouTube
+* Backend platform: Supabase (Auth + Postgres + Storage)
+* **Design Tone:** Consistent with Phase-1; maintain professional artist-centric feel while highlighting course content and student engagement
+
+---
+
+## 4) Information Architecture
+
+```
+/                # Home
+/about-jason-victor
+/courses          # Phase-1 preview, Phase-2 full catalog
+/lessons          # Phase-2
+/contact
+/student          # Phase-2 dashboard
+/auth             # Phase-2 login
+```
+
+* Navigation (Mobile-first): Home | About | Courses | Lessons (future) | Contact
+
+---
+
+## 5) Feature Requirements
+
+### Phase-1
+
+* Homepage: Hero section, featured reels, tutor positioning, social links
+* About Page: Artist story, achievements, teaching philosophy, photos
+* Courses Page: Preview cards, waitlist CTA
+* Contact Page: Form submission via API route
+
+### Phase-2
+
+* Courses Page: Detailed curriculum, purchase flow
+* Student Dashboard: My courses, lesson progress, continue learning
+* API: auth, courses, enrollments, payments, progress
+* Secure content access
+
+---
+
+## 6) Non-Functional Requirements
+
+* Mobile-first responsive design (Tailwind breakpoints)
+* Performance: Lighthouse ≥ 90 mobile
+* SEO optimized (metadata + OpenGraph)
+* Scalable architecture: minimal changes between phases
+* Secure payments and content access
+* Maintain consistent **professional and artistic design tone** across all pages and features
+
+---
+
+## 7) Technology Stack
+
+**Frontend:** React (Next.js App Router), Tailwind CSS + ShadCN UI
+**Phase-1 Content:** Markdown / JSON
+**Phase-1 API:** Next.js API Routes (contact, waitlist)
+**Phase-2 Backend:** Supabase (Auth, Postgres DB, Storage)
+**Payments:** Stripe / Razorpay
+**Video Hosting:** Vimeo / Unlisted YouTube
+
+---
+
+## 8) API Strategy
+
+**Phase-1:** Lightweight API via Next.js Routes for contact forms and waitlist
+**Phase-2:** Full API endpoints for auth, courses, enrollments, payments, progress
+
+* Keep endpoint shapes stable to minimize frontend changes
+
+---
+
+## 9) UX & Responsive Guidelines
+
+* Single-column layouts on mobile, grids for tablet/desktop
+* Large tap targets & sticky CTA buttons
+* Optimized embedded reels/videos
+* Minimalistic and clean navigation
+* **Design tone:** Professional, clean, minimalistic, visually engaging, artist-centric
+
+---
+
+## 10) Release & Migration Plan
+
+* Phase-1: Static content → deploy to Vercel
+* Phase-2: Add Supabase, enable auth, payments, protected content
+* Routes & components remain the same; only data sources and backend integrations are added
+
+---
+
+## 11) Analytics & Observability
+
+* Google Analytics / Plausible
+* Track: contact submissions, waitlist clicks, course conversions
+
+---
+
+## 12) Risks & Constraints
+
+* Avoid self-hosting large video assets
+* Ensure payment reliability and retry handling
+* Protect downloadable content
+
+---
+
+## 13) Acceptance Criteria
+
+**Phase-1:**
+
+* Fully responsive site
+* Contact / waitlist forms functional
+* SEO and performance standards met
+* Design tone is professional and artist-focused
+
+**Phase-2:**
+
+* Authenticated student access working
+* Paid enrollment unlocks lessons
+* Progress tracking persists correctly
+* Design tone remains consistent and professional across new features
+
+---
+
+*This PRD is optimized for building in VS Code with GitHub Copilot, with a stable architecture from MVP to production, and a consistent professional and artistic design tone.*
